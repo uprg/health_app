@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FastAPI Graph</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .chart-container {
+            width: 500px;
+            height: 300px;
+            /* margin: 20px auto; */
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Monthly Sales Graph</h2>
+
+    <div class="chart-container">
+        <canvas id="salesChart"></canvas>
+    </div>
+
+    <script>
+        const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
+        const sales = [100, 200, 150, 300, 250, 400];
+
+        const ctx = document.getElementById('salesChart');
+
+        new Chart(ctx, {
+            type: 'line',
+
+            data: {
+                labels: months,
+
+                datasets: [{
+                    label: 'Monthly Sales',
+                    data: sales,
+                    borderColor: 'blue',
+                    backgroundColor: 'lightblue',
+                    borderWidth: 2
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+<!-- 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <title>Graph</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        .chart {
+            width: 100%;
+            max-width: 1500px;
+            height: 300px;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <div class="chart">
+        <canvas id="chart"></canvas>
+    </div>
+    <script>
+        const data = {{ cdata | tojson }};
+        const ctx = document.getElementById('chart').getContext('2d');
+
+        // ---- Y-axis range fitted to the data, snapped to multiples of 500 ----
+        const STEP = 500;
+        const values = data.values.map(Number);
+        const dataMin = Math.min(...values);
+        const dataMax = Math.max(...values);
+
+        const yMin = Math.max(0, Math.floor(dataMin / STEP) * STEP - STEP);  // one step of room below
+        const yMax = Math.ceil(dataMax / STEP) * STEP + STEP;                 // one step of room above
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: data.labels,
+                datasets: [{
+                    label: 'My Data',
+                    data: values,
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 2.5,
+                    fill: 'start',
+                    tension: 0.3,
+                    pointRadius: 3,
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: 'rgba(54, 162, 235, 1)',
+                    pointBorderWidth: 2,
+                    pointHoverRadius: 5,
+                    backgroundColor: (context) => {
+                        const { ctx, chartArea } = context.chart;
+                        if (!chartArea) return 'rgba(54, 162, 235, 0.3)';
+                        const g = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
+                        g.addColorStop(0, 'rgba(54, 162, 235, 0.45)');
+                        g.addColorStop(1, 'rgba(54, 162, 235, 0)');
+                        return g;
+                    }
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                layout: { padding: { top: 10, right: 16, bottom: 4, left: 4 } },
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    x: {
+                        grid: { display: false },
+                        ticks: { font: { size: 12 }, color: '#555' }
+                    },
+                    y: {
+                        min: yMin,
+                        max: yMax,
+                        grid: { color: 'rgba(0,0,0,0.06)' },
+                        ticks: {
+                            stepSize: STEP,
+                            autoSkip: false,
+                            font: { size: 12 },
+                            color: '#555',
+                            callback: (v) => v >= 10 ? (v / 10) + 'k' : v
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html> -->

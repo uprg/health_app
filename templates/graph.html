@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <title>Graph</title>
+    <style>
+        .chart {
+            width: 500px;
+            height: 300px;
+            /* margin: 20px auto; */
+        }
+    </style>
+</head>
+<body>
+    <h2>Calories Graph</h2>
+    <div class="chart">
+        <canvas id="calories"></canvas>
+    </div>
+
+    <h2>Steps Graph</h2>
+    <div class="chart">
+        <canvas id="steps"></canvas>
+    </div>
+    <script>
+
+        function plot_data(chart_id, data, title_label, border_color, background_color) {
+            const ctx = document.getElementById(chart_id);
+
+            new Chart(ctx, {
+                type: 'line',
+
+                data: {
+                    labels: data.labels,
+
+                    datasets: [{
+                        label: title_label,
+                        data: data.values,
+                        borderColor: border_color,
+                        backgroundColor: background_color,
+                        borderWidth: 2
+                    }]
+                },
+
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        const data = {{ data_points | tojson }};
+
+        plot_data('calories', data.calories, 'Calories', 'blue', 'lightblue')
+        plot_data('steps', data.steps, 'Steps', 'green', 'lightgreen')
+       
+    </script>
+</body>
+</html>

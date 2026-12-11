@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login</title>
+</head>
+<body>
+    <button id="button">login</button>
+    <script>
+        document.getElementById("button").addEventListener("click", async () => {
+            const response = await fetch("/details");
+            const data = await response.json();
+            // console.log(data)
+            // console.log(`${data.url}?${data.client_id}&${data.redirect_uri}&${data.response_type}&${data.scope}`)
+            document.location.href = `${data.url}?client_id=${data.client_id}&redirect_uri=${data.redirect_uri}&response_type=${data.response_type}&scope=${data.scope}`
+        })
+    </script>
+</body>
+</html>
