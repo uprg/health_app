@@ -1,5 +1,6 @@
-from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi import FastAPI, Request, status
+from fastapi.responses import HTMLResponse, RedirectResponse, JSONResponse
+from fastapi.exceptions import HTTPException
 from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
 import requests
@@ -33,6 +34,8 @@ cursor.execute('''
 
 conn.commit()
 conn.close()
+
+json_headers = {"Content-Type": "application/json"}
 
 
 def health_data(access_token, datatype, datatype_key, unit_key):
@@ -121,13 +124,32 @@ def login(request: Request):
 @app.get("/details")
 def get_login_details():
     print("/details\n")
-    return {
+
+    client_id = os.environ.get("CLIENT_ID")
+    redirect_uri = os.environ.get("REDIRECT_URI")
+    response_type = os.environ.get("RESPONSE_TYPE")
+    scope = os.environ.get("HEALTH_API_SCOPES")
+
+    if client_id is None or redirect_uri is None or response_type is None or scope is None:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail={"error": "Auth Creds Missing"},
+            headers=json_headers
+        )
+    
+    response =  {
         "url": "https://accounts.google.com/o/oauth2/v2/auth",
-        "client_id": os.environ.get("CLIENT_ID"),
-        "redirect_uri": os.environ.get("REDIRECT_URI"),
-        "response_type": os.environ.get("RESPONSE_TYPE"),
-        "scope": os.environ.get("HEALTH_API_SCOPES")
+        "client_id": client_id,
+        "redirect_uri": redirect_uri,
+        "response_type": response_type,
+        "scope": scope
     }
+
+    return JSONResponse(
+        content=response,
+        status_code=status.HTTP_200_OK,
+        headers=json_headers
+    )
 
 
 @app.get("/callback")

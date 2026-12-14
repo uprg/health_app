@@ -7,13 +7,21 @@
 </head>
 <body>
     <button id="button">login</button>
+    <h2 id="error" style="display: none;"></h2>
     <script>
         document.getElementById("button").addEventListener("click", async () => {
             const response = await fetch("/details");
+            if (!response.ok) {
+                const error = document.getElementById("error");
+                error.style.display = "block";
+
+                const data = await response.json();
+                error.textContent = data.detail.error;
+            }
             const data = await response.json();
-            // console.log(data)
+            console.log(data);
             // console.log(`${data.url}?${data.client_id}&${data.redirect_uri}&${data.response_type}&${data.scope}`)
-            document.location.href = `${data.url}?client_id=${data.client_id}&redirect_uri=${data.redirect_uri}&response_type=${data.response_type}&scope=${data.scope}`
+            // document.location.href = `${data.url}?client_id=${data.client_id}&redirect_uri=${data.redirect_uri}&response_type=${data.response_type}&scope=${data.scope}`
         })
     </script>
 </body>
